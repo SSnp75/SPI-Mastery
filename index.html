@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPI Mastery: Basic to Expert Serial Peripheral Interface</title>
+  <meta name="description" content="A structured course on the Serial Peripheral Interface (SPI), from four-wire basics to FPGA design, timing budgets, and flash protocols.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="#top">SPI<span>Mastery</span></a>
+    <ul class="nav-links">
+      <li><a href="#levels">Levels</a></li>
+      <li><a href="#explorer">Mode Explorer</a></li>
+      <li><a href="#calculator">Clock Calculator</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="container">
+    <p class="eyebrow">Serial Peripheral Interface</p>
+    <h1>Learn SPI from the first clock edge to production-grade design.</h1>
+    <p class="lead">Three tracks, 27 topics. Each topic gives you the concept, the practical detail, and the common mistake to avoid.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#levels">Start learning</a>
+      <a class="btn" href="#calculator">Try the calculator</a>
+    </div>
+    <div class="signal-strip" aria-hidden="true">
+      <span>SCLK</span><span>MOSI</span><span>MISO</span><span>CS</span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <!-- LEVELS -->
+  <section class="section" id="levels">
+    <div class="container">
+      <h2>Choose your level</h2>
+      <p class="section-intro">Work through the tracks in order. Each level assumes the one before it.</p>
+
+      <div class="tabs" role="tablist" aria-label="Learning levels">
+        <button class="tab active" role="tab" aria-selected="true" data-level="basic">Basic</button>
+        <button class="tab" role="tab" aria-selected="false" data-level="advanced">Advanced</button>
+        <button class="tab" role="tab" aria-selected="false" data-level="mastery">Mastery</button>
+      </div>
+
+      <div id="topic-list" class="topic-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- MODE EXPLORER -->
+  <section class="section alt" id="explorer">
+    <div class="container">
+      <h2>SPI Mode Explorer</h2>
+      <p class="section-intro">Pick a mode to see which clock edge the controller drives data on and which edge it samples on.</p>
+
+      <div class="explorer">
+        <div class="mode-buttons" role="group" aria-label="SPI mode">
+          <button class="mode-btn active" data-mode="0">Mode 0<small>CPOL 0, CPHA 0</small></button>
+          <button class="mode-btn" data-mode="1">Mode 1<small>CPOL 0, CPHA 1</small></button>
+          <button class="mode-btn" data-mode="2">Mode 2<small>CPOL 1, CPHA 0</small></button>
+          <button class="mode-btn" data-mode="3">Mode 3<small>CPOL 1, CPHA 1</small></button>
+        </div>
+
+        <div class="waveform-card">
+          <svg id="waveform" viewBox="0 0 640 210" role="img" aria-label="SPI timing waveform for the selected mode"></svg>
+          <dl class="mode-facts">
+            <div><dt>Idle clock</dt><dd id="fact-idle"></dd></div>
+            <div><dt>Data changes on</dt><dd id="fact-shift"></dd></div>
+            <div><dt>Data sampled on</dt><dd id="fact-sample"></dd></div>
+            <div><dt>Common use</dt><dd id="fact-use"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="section" id="calculator">
+    <div class="container">
+      <h2>Maximum Clock Rate Calculator</h2>
+      <p class="section-intro">Enter datasheet values in nanoseconds. The calculator estimates the highest safe clock for a controller that samples MISO on the next clock edge (round-trip path). Use the worst-case (max) values from the datasheet.</p>
+
+      <form class="calc-form" id="calc-form" novalidate>
+        <label>Slave clock-to-output tCO (ns)
+          <input type="number" step="0.1" min="0" value="8" id="tco" required>
+        </label>
+        <label>Setup time at master tSU (ns)
+          <input type="number" step="0.1" min="0" value="3" id="tsu" required>
+        </label>
+        <label>One-way trace/flight delay (ns)
+          <input type="number" step="0.1" min="0" value="1.5" id="tflight" required>
+        </label>
+        <label>Clock/data skew between lines (ns)
+          <input type="number" step="0.1" min="0" value="0.5" id="tskew" required>
+        </label>
+        <label>Safety margin (%)
+          <input type="number" step="1" min="0" max="100" value="10" id="margin" required>
+        </label>
+        <button class="btn primary" type="submit">Calculate</button>
+      </form>
+
+      <div class="result" id="calc-result" role="status" aria-live="polite"></div>
+      <p class="note">This is a first-pass estimate. It ignores duty-cycle error and load-dependent edge rates. Confirm the result with a scope measurement on the real board.</p>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="section alt" id="roadmap">
+    <div class="container">
+      <h2>How the course is organized</h2>
+      <div class="roadmap">
+        <article>
+          <h3>Basic</h3>
+          <p>Signals, master and slave roles, the four modes, framing, and simple register reads and writes. Goal: wire up a sensor and read it correctly.</p>
+        </article>
+        <article>
+          <h3>Advanced</h3>
+          <p>Timing budgets, signal integrity, shared buses, DMA, Linux spi subsystem, and flash command sets. Goal: design a board with several SPI devices that works at speed.</p>
+        </article>
+        <article>
+          <h3>Mastery</h3>
+          <p>FPGA controllers and peripherals, clock-domain crossing, round-trip compensation, fault injection, security, and verification. Goal: build and verify an SPI IP block that survives real-world faults.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>SPI Mastery. Check every number against your device's datasheet before you rely on it in hardware.</p>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
